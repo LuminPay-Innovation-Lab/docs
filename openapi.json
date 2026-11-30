@@ -884,14 +884,14 @@
           "Payouts"
         ],
         "summary": "Request an instant payout",
-        "description": "Sends naira from your balance to your verified bank account. Omit `amountNgn` to pay out everything available. Only one payout can be in progress at a time. Large or unusual payouts can need a second approval or the owner's selfie (`403 SELFIE_REQUIRED`); an instant payout carries a fee (see `GET /payouts/rules`). Payouts go only to a bank account in your own verified name.",
+        "description": "Sends naira from your balance to your verified bank account. Omit `amountNgn` to pay out everything available. Only one payout can be in progress at a time. Large or unusual payouts can need a second approval or the owner's selfie (`403 SELFIE_REQUIRED`); an instant payout carries a fee (see `GET /payouts/rules`). Payouts go only to a bank account in your own verified name. **Dashboard only:** this needs an owner or admin signed in to the dashboard with their LuminPay PIN, and the PIN sent as `pin`. An API key is refused with `403`, so a leaked key cannot move money.",
         "parameters": [
           {
             "$ref": "#/components/parameters/IdempotencyKey"
           }
         ],
         "requestBody": {
-          "required": false,
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -901,8 +901,16 @@
                     "type": "integer",
                     "minimum": 1,
                     "description": "Whole naira. Omit to pay out the whole available balance."
+                  },
+                  "pin": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$",
+                    "description": "The owner's 6-digit LuminPay PIN. Asked again for every payout."
                   }
-                }
+                },
+                "required": [
+                  "pin"
+                ]
               }
             }
           }
@@ -1008,7 +1016,8 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "schedule"
+                  "schedule",
+                  "pin"
                 ],
                 "properties": {
                   "schedule": {
@@ -1023,6 +1032,11 @@
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 6
+                  },
+                  "pin": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$",
+                    "description": "The owner's 6-digit LuminPay PIN."
                   }
                 }
               }
@@ -1038,13 +1052,17 @@
           },
           "401": {
             "description": "Missing, invalid, expired or restricted API key or session."
+          },
+          "403": {
+            "description": "An API key was used, the signed-in person is not an owner or admin, or the session has not completed both sign-in steps (`STRONGER_SIGN_IN_REQUIRED`)."
           }
         },
         "security": [
           {
             "apiKey": []
           }
-        ]
+        ],
+        "description": "Choose when automatic payouts go out. **Dashboard only:** this needs an owner or admin signed in to the dashboard with their LuminPay PIN, and the PIN sent as `pin`. An API key is refused with `403`, so a leaked key cannot redirect your payouts."
       }
     },
     "/charges/{chargeId}/refunds": {

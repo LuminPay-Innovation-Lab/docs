@@ -7,7 +7,7 @@ Customers pay in crypto and you are credited the naira price you set. Your naira
 
 ## Automatic payouts
 
-By default LuminPay pays out for free once a day when your balance reaches the daily minimum. You can choose **manual**, **daily** or **weekly** in the dashboard, or with `POST /payouts/schedule`.
+By default LuminPay pays out for free once a day when your balance reaches the daily minimum. You can choose **manual**, **daily** or **weekly** in the dashboard. Changing it needs your LuminPay PIN, and an API key can't do it.
 
 ```bash
 curl https://sandbox-api.luminpay.co/payouts/rules \
@@ -18,15 +18,15 @@ curl https://sandbox-api.luminpay.co/payouts/rules \
 
 ## Instant payouts
 
-`POST /payouts` sends your available balance now.
+Instant payouts are requested **from the dashboard**, by an owner or admin who is signed in with their LuminPay PIN. They are not available with an API key: a leaked key must never be able to move money out.
 
-```bash
-curl https://sandbox-api.luminpay.co/payouts \
-  -H "Authorization: Bearer lmp_test_..." \
-  -H "Idempotency-Key: payout_2026_11_28_a" \
-  -H "Content-Type: application/json" \
-  -d '{ "amountNgn": 50000 }'
+Under the hood the dashboard calls `POST /payouts` with the owner's session and PIN:
+
+```json
+{ "amountNgn": 50000, "pin": "123456" }
 ```
+
+An API key gets `403`. A cashier, manager or viewer gets `403`. A session that signed in with Google or Apple but has not yet entered the LuminPay PIN gets `403` with code `STRONGER_SIGN_IN_REQUIRED`. A wrong PIN counts toward the account lockout.
 
 - `amountNgn` is whole naira. Leave it out to pay out everything available.
 - An instant payout has a fee (a percentage with a minimum and a maximum, shown by `GET /payouts/rules`). The automatic payout is free.
