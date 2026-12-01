@@ -87,5 +87,39 @@
   },
   "footer": {
     "socials": {}
-  }
+  },
+  "redirects": [
+    {
+      "source": "/api-reference/payouts/update-payout-schedule",
+      "destination": "/api-reference/payouts/update-the-payout-schedule"
+    },
+    {
+      "source": "/api-reference/payment-links/enable-or-disable-a-payment-link",
+      "destination": "/api-reference/payment-links/turn-a-payment-link-on-or-off"
+    },
+    {
+      "source": "/api-reference/webhooks/enable-or-disable-a-webhook-endpoint",
+      "destination": "/api-reference/webhooks/turn-an-endpoint-on-or-off"
+    },
+    {
+      "source": "/api-reference/wallet/get-wallet-balances",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/wallet/get-estimated-wallet-balance-in-ngn",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/outlets/create-an-outlet",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/payment-links/get-a-payment-link-public-no-auth-required",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/charges/get-a-charge-public-no-auth-required",
+      "destination": "/api-reference/introduction"
+    }
+  ]
 }
