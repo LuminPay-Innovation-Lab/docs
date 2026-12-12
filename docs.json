@@ -120,6 +120,62 @@
     {
       "source": "/api-reference/charges/get-a-charge-public-no-auth-required",
       "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/payouts/request-a-payout",
+      "destination": "/api-reference/payouts/request-an-instant-payout"
+    },
+    {
+      "source": "/api-reference/payouts/get-payout-schedule",
+      "destination": "/api-reference/payouts/get-the-payout-schedule"
+    },
+    {
+      "source": "/api-reference/webhooks/list-webhook-delivery-events",
+      "destination": "/api-reference/webhooks/list-webhook-deliveries"
+    },
+    {
+      "source": "/api-reference/webhooks/register-a-webhook-endpoint",
+      "destination": "/api-reference/webhooks/add-a-webhook-endpoint"
+    },
+    {
+      "source": "/api-reference/refunds/create-a-refund-for-a-charge",
+      "destination": "/api-reference/refunds/refund-a-payment"
+    },
+    {
+      "source": "/api-reference/rates/get-the-current-exchange-rate",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/rates/preview-a-currency-conversion",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/charges/force-an-immediate-check-for-payment-on-a-charge",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/api-keys/list-api-keys",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/api-keys/create-an-api-key",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/api-keys/revoke-an-api-key",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/payment-links/pay-a-payment-link-public-no-auth-required",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/invoices/get-an-invoice-public-no-auth-required",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/outlets/enable-or-disable-an-outlet",
+      "destination": "/api-reference/introduction"
     }
   ]
 }
